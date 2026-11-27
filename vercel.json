@@ -6,6 +6,10 @@
   },
   "rewrites": [
     {
+      "source": "/skincare",
+      "destination": "/skincare.html"
+    },
+    {
       "source": "/",
       "destination": "/tightening-dna-preview-ecb2026/index.html"
     },
