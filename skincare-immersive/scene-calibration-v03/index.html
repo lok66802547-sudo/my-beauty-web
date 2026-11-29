@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC Beauty 固定場景 v0.3</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#fffaf5; color:#493627; font:16px system-ui,sans-serif }
+  main { max-width:1440px; margin:auto; padding:1rem }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:1rem }
+  h1,h2,p { margin:0 }
+  h1 { font-size:1.35rem }
+  h2 { font-size:1rem }
+  label { border:1px solid #c9ae89; background:#fff; padding:.45rem .7rem; border-radius:8px }
+  #samples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem }
+  article { min-width:0 }
+  .scene { width:100%; aspect-ratio:var(--canvas-ratio); overflow:hidden; position:relative; isolation:isolate; background:#f4ecdf }
+  .master { width:100%; height:100%; display:block }
+  .pack { position:absolute; display:block; max-width:none }
+  .contact-shadow { position:absolute; transform:translate(-48%,-50%); border-radius:50%; background:radial-gradient(ellipse,#5d443950 0%,#5d443924 48%,transparent 74%); pointer-events:none }
+  .outline,.axis,.contact { position:absolute; pointer-events:none; display:none }
+  .outline { outline:1px dashed #be430f; outline-offset:-1px }
+  .axis { top:0; bottom:0; border-left:1px dashed #086269 }
+  .contact { height:0; border-top:1px dashed #086269 }
+  .guides :is(.outline,.axis,.contact) { display:block }
+  .metadata { padding:.6rem 0; font-size:.85rem; line-height:1.5 }
+  .metadata p { margin-top:.2rem }
+  .export main { width:100%; max-width:none; padding:0 }
+  .export #samples { display:block }
+  .export header,.export .metadata { display:none }
+  @media(max-width:760px){ #samples { grid-template-columns:1fr } }
+</style>
+<main>
+<header><h1>EC Beauty 固定場景 v0.3</h1><label><input id="guides" type="checkbox"> 顯示定位線</label></header>
+<div id="samples"></div>
+</main>
+<script type="module">
+const settings = await fetch('./layout.json').then(response => response.json());
+const [width,height] = settings.canvas;
+const params = new URLSearchParams(location.search);
+const sku = params.get('sku');
+if (params.has('export')) document.body.classList.add('export');
+const guides = document.querySelector('#guides');
+guides.checked = params.has('guides');
+function updateGuides(){ document.body.classList.toggle('guides',guides.checked); }
+guides.addEventListener('change',updateGuides);
+updateGuides();
+const horizontal = value => 100 * value / width + '%';
+const vertical = value => 100 * value / height + '%';
+for (const item of settings.entries.filter(entry => !sku || entry.id === sku)) {
+  const card = document.createElement('article');
+  const [x,y,w,h] = item.layer;
+  const [visibleWidth,visibleHeight] = item.visible_size;
+  const axis = settings.axis_x;
+  const base = settings.contact_y;
+  const span = settings.support_width;
+  card.innerHTML = `
+    <div class="scene" data-sku="${item.id}" style="--canvas-ratio:${width}/${height}">
+      <img class="master" src="./master-v0.3.png" alt="">
+      <div class="contact-shadow" style="left:${horizontal(axis)};top:${vertical(base)};width:${horizontal(visibleWidth*(item.id==='DRS-20'?.77:1.02))};height:${vertical(height*.023)}"></div>
+      <img class="pack" src="../assets/products/${encodeURIComponent(item.source)}" alt="${item.name}"
+        style="left:${horizontal(x)};top:${vertical(y)};width:${horizontal(w)};height:${vertical(h)};${item.clip_inset_pct ? "clip-path:inset("+item.clip_inset_pct.map(value=>value+"%").join(" ")+")" : ""}">
+      <div class="axis" style="left:${horizontal(axis)}"></div>
+      <div class="contact" style="left:${horizontal(axis-span/2)};top:${vertical(base)};width:${horizontal(span)}"></div>
+      <div class="outline" style="left:${horizontal(axis-visibleWidth/2)};top:${vertical(base-visibleHeight)};width:${horizontal(visibleWidth)};height:${vertical(visibleHeight)}"></div>
+    </div>
+    <div class="metadata"><h2>${item.kind} · ${item.name}</h2><p>${item.id} · 中軸 ${axis} · 接地 ${base} · 主體 ${visibleWidth} × ${visibleHeight} px</p><p>高度 ${item.height_pct}% · 頂部留白 ${item.top_pct}%</p></div>`;
+  document.querySelector('#samples').append(card);
+}
+</script>
+</html>
