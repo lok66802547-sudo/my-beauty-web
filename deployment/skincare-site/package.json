@@ -1,0 +1,7 @@
+{
+  "name": "ec-beauty-skincare-migration",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "build": "node ../build-skincare.mjs" }
+}
