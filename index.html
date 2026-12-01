@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -439,8 +439,8 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="icon" href="/logo.png" type="image/png">
-  <link rel="stylesheet" href="/site-brand-header.css?v=20260930">
-  <script src="/site-brand-header.js?v=20260930" defer></script>
+  <link rel="stylesheet" href="/site-brand-header.css?v=20261202">
+  <script src="/site-brand-header.js?v=20261202" defer></script>
 </head>
 <body>
 <nav class="navbar">
@@ -487,7 +487,12 @@
       </div>
     </div>
     <a class="tab-btn" href="https://terrecos-skincare.netlify.app/">VIP解鎖肌密</a>
-    <button class="tab-btn">身體護理 SPA</button>
+    <div class="tab-dropdown" id="body-care-dropdown">
+      <button class="tab-btn tab-dropdown-toggle" type="button" aria-expanded="false" aria-controls="body-care-menu">身體護理 SPA</button>
+      <div class="face-care-menu" id="body-care-menu" role="menu" aria-label="身體護理 SPA">
+        <a href="/body-balance" role="menuitem">筋膜鬆解</a>
+      </div>
+    </div>
     <div class="tab-dropdown" id="face-care-dropdown">
       <button class="tab-btn face-care-toggle tab-dropdown-toggle" type="button" aria-expanded="false" aria-controls="face-care-menu">面部護理</button>
       <div class="face-care-menu" id="face-care-menu" role="menu" aria-label="面部護理 DNA 療程">
@@ -509,14 +514,14 @@
   </div>
   <div class="products-grid">
     <div class="product-card">
-      <a href="#contact" class="product-img-wrapper" aria-label="查詢 EC Beauty 肌筋膜鬆解護理">
+      <a href="/body-balance" class="product-img-wrapper" aria-label="查詢 EC Beauty 肌筋膜鬆解護理">
         <img src="ec-beauty-fascia-care-ad.png" alt="EC Beauty 肌筋膜鬆解護理：從緊繃到舒展，以識、調、鬆、養了解身體、舒緩肌肉筋膜及持續養護。" class="product-img">
       </a>
       <div class="product-body">
         <h3>肌筋膜鬆解護理｜調・鬆・養</h3>
         <p class="desc">從了解身體狀態開始，以「調・鬆・養」三合一護理，調節身體反應、舒緩肌肉筋膜張力，配合持續養護，讓身體重拾輕鬆與舒適。</p>
         <div class="price">調・鬆・養三合一護理</div>
-        <a href="#contact" class="product-btn">立即查詢</a>
+        <a href="/body-balance" class="product-btn">立即查詢</a>
       </div>
     </div>
     <div class="product-card">

@@ -2,9 +2,20 @@
   "functions": {
     "api/staff/materials.js": {
       "includeFiles": "private-staff-assets/**"
+    },
+    "api/body-balance-staff.js": {
+      "includeFiles": "body-balance-vault/*.enc"
     }
   },
   "rewrites": [
+    {
+      "source": "/api/body-balance/staff/:action(login|session|curriculum|image)",
+      "destination": "/api/body-balance-staff?action=:action"
+    },
+    {
+      "source": "/body-balance",
+      "destination": "/body-balance-site/body-balance.html"
+    },
     {
       "source": "/skincare",
       "destination": "/skincare-immersive/index.html"

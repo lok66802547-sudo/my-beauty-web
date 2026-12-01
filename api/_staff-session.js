@@ -9,8 +9,8 @@ const stores = {
 
 export const STAFF_STORES = Object.freeze(stores);
 
-function secret() {
-  const value = process.env[getCampaignRuntime().sessionSecretEnv];
+function secret(scope) {
+  const value = process.env[scope?.secretEnv ?? getCampaignRuntime().sessionSecretEnv];
   if (!value || value.length < 24) throw new Error("STAFF_SESSION_SECRET_MISSING");
   return value;
 }
@@ -19,8 +19,8 @@ export function staffCredentialId(storeId) {
   return `${getCampaignRuntime().staffCredentialPrefix}${storeId.toUpperCase()}`;
 }
 
-function sign(payload) {
-  return crypto.createHmac("sha256", secret()).update(payload).digest("base64url");
+function sign(payload, scope) {
+  return crypto.createHmac("sha256", secret(scope)).update(scope ? scope.cookie + ':' + payload : payload).digest("base64url");
 }
 
 function safeEqual(a, b) {
@@ -29,8 +29,8 @@ function safeEqual(a, b) {
   return aa.length === bb.length && crypto.timingSafeEqual(aa, bb);
 }
 
-export function authenticateStore(storeId, password) {
-  getCampaignRuntime();
+export function authenticateStore(storeId, password, scope) {
+  if (!scope) getCampaignRuntime();
   const store = stores[storeId];
   if (!store) return null;
   const expected = process.env[store.env];
@@ -38,26 +38,27 @@ export function authenticateStore(storeId, password) {
   return { storeId, storeName: store.name };
 }
 
-export function setStaffSession(res, store) {
-  const cookie = getCampaignRuntime().staffCookie;
-  const payload = Buffer.from(JSON.stringify({ ...store, exp: Date.now() + 8 * 60 * 60 * 1000 })).toString("base64url");
-  res.setHeader("Set-Cookie", `${cookie}=${payload}.${sign(payload)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`);
+export function setStaffSession(res, store, scope) {
+  const cookie = scope?.cookie ?? getCampaignRuntime().staffCookie;
+  const age = scope?.age ?? 28800;
+  const payload = Buffer.from(JSON.stringify({ ...store, ...(scope && { audience: cookie }), exp: Date.now() + age * 1000 })).toString("base64url");
+  res.setHeader("Set-Cookie", `${cookie}=${payload}.${sign(payload, scope)}; Path=${scope?.path ?? '/'}; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`);
 }
 
-export function clearStaffSession(res) {
-  const cookie = getCampaignRuntime().staffCookie;
-  res.setHeader("Set-Cookie", `${cookie}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+export function clearStaffSession(res, scope) {
+  const cookie = scope?.cookie ?? getCampaignRuntime().staffCookie;
+  res.setHeader("Set-Cookie", `${cookie}=; Path=${scope?.path ?? '/'}; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
 }
 
-export function requireStaff(req, res) {
-  const cookie = getCampaignRuntime().staffCookie;
+export function requireStaff(req, res, scope) {
+  const cookie = scope?.cookie ?? getCampaignRuntime().staffCookie;
   const raw = String(req.headers.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(`${cookie}=`))?.slice(cookie.length + 1);
   if (!raw) { json(res, 401, { error: "STAFF_LOGIN_REQUIRED" }); return null; }
   const [payload, signature] = raw.split(".");
-  if (!payload || !signature || !safeEqual(sign(payload), signature)) { json(res, 401, { error: "STAFF_SESSION_INVALID" }); return null; }
+  if (!payload || !signature || !safeEqual(sign(payload, scope), signature)) { json(res, 401, { error: "STAFF_SESSION_INVALID" }); return null; }
   try {
     const session = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    if (!stores[session.storeId] || Date.now() > session.exp) throw new Error();
+    if (!stores[session.storeId] || !Number.isFinite(session.exp) || Date.now() >= session.exp || session.audience !== scope?.cookie) throw new Error();
     return session;
   } catch {
     json(res, 401, { error: "STAFF_SESSION_EXPIRED" });
