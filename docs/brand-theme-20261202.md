@@ -12,18 +12,18 @@ The palette follows the muscle/fascia page: ivory, sand, brown, terracotta, mute
 ## Apply to the complete current source
 
 The Git main snapshot is 7b7443d5378f8d2af7abf1762b043686d9a4dff9.
-The newer Vercel deployment dpl_AH5JMi5aNYgU67oceeKn36LsLcy9 includes the body page,
-staff API, encrypted training assets and deployment configuration that are not
-present in that Git snapshot. Its source-file responses are truncated by the
-connector, so the full source cannot be faithfully reconstructed from this session.
-Do not redeploy the older Git checkout over that newer version.
+The newer Vercel deployment includes the body page, staff API, encrypted training
+assets and routing that are not yet in that Git snapshot. Preserve the complete
+Vercel source by redeploying its deployment ID without a replacement files list.
+A per-deployment build command downloads this branch's presentation files at an
+immutable commit, verifies SHA-256 digests, and applies the HTML connection script.
+This keeps existing source files, server functions, access rules and routes intact.
+Do not deploy the older Git main snapshot over the complete current version.
 
-Copy the three shared presentation files from this branch into the latest complete
-working checkout, run `node scripts/apply-brand-theme.mjs`, and keep its existing
-body-page assets, server functions, access rules, routes and environment intact.
-Follow its existing public-page and staff-access release checks before publishing.
-Target remains Vercel project ec-beauty-new / prj_aTmULb3UbmdXgO2wJOR7H9ycoc9t,
-team team_ZhiFXnUMrYZBORnMQJWsAfNz. No production deployment was changed here.
+Target: Vercel project ec-beauty-new / prj_aTmULb3UbmdXgO2wJOR7H9ycoc9t,
+team team_ZhiFXnUMrYZBORnMQJWsAfNz, https://ec-beauty-new.vercel.app/.
+Use the latest complete deployment ID as the base, preview and verify the public
+body page, images and unauthenticated staff-access behavior before production.
 
 ## Verified
 
