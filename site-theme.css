@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap');
+
+/* Shared brand tokens, based on the approved muscle/fascia page palette. */
+:root {
+  --ec-font-body: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ec-font-heading: 'Noto Serif TC', Georgia, serif;
+  --ec-paper: #fbf8f2;
+  --ec-sand: #f1e8dc;
+  --ec-ink: #49392d;
+  --ec-muted: #746454;
+  --ec-clay: #a46650;
+  --ec-gold: #b59a68;
+  --ec-sage: #7d897a;
+  --ec-line: #d8cbbb;
+  --color-primary: var(--ec-clay) !important;
+  --color-gold: var(--ec-gold) !important;
+  --color-cream: var(--ec-paper) !important;
+  --color-charcoal: var(--ec-ink) !important;
+  --ec-h1: clamp(2rem, 4.2vw, 3.5rem);
+  --ec-h2: clamp(1.65rem, 2.8vw, 2.25rem);
+  --ec-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --font-sans: var(--ec-font-body) !important;
+  --font-serif: var(--ec-font-heading) !important;
+  --font-primary: var(--ec-font-body) !important;
+  --background: var(--ec-paper) !important;
+  --foreground: var(--ec-ink) !important;
+  --card: #fffdf9 !important;
+  --card-foreground: var(--ec-ink) !important;
+  --popover: #fffdf9 !important;
+  --popover-foreground: var(--ec-ink) !important;
+  --primary: var(--ec-clay) !important;
+  --primary-foreground: #fffdf9 !important;
+  --secondary: var(--ec-sand) !important;
+  --secondary-foreground: var(--ec-ink) !important;
+  --muted: var(--ec-sand) !important;
+  --muted-foreground: var(--ec-muted) !important;
+  --accent: var(--ec-sand) !important;
+  --accent-foreground: var(--ec-ink) !important;
+  --border: var(--ec-line) !important;
+  --input: var(--ec-line) !important;
+  --ring: var(--ec-clay) !important;
+  --bg-main: var(--ec-paper) !important;
+  --text: var(--ec-ink) !important;
+  --footer: var(--ec-ink) !important;
+  --cover-ink: var(--ec-ink) !important;
+  --cover-deep: var(--ec-muted) !important;
+  --cover-rose: var(--ec-clay) !important;
+  --cover-accent: var(--ec-clay) !important;
+  --cover-line: var(--ec-line) !important;
+  --cover-ivory: var(--ec-paper) !important;
+  --cover-blush: var(--ec-sand) !important;
+  --sj-ink: var(--ec-ink) !important;
+  --sj-muted: var(--ec-muted) !important;
+  --sj-cream: var(--ec-paper) !important;
+  --sj-lilac: #e9d8c5 !important;
+  --sj-blue: #d8ded3 !important;
+  --sj-pink: #eed7cb !important;
+  --sj-line: var(--ec-line) !important;
+  --ink: var(--ec-ink) !important;
+  --paper: var(--ec-paper) !important;
+  --cream: #fffdf9 !important;
+  --mist: var(--ec-paper) !important;
+  --gold: var(--ec-gold) !important;
+  --coral: var(--ec-clay) !important;
+  --jade: #52654f !important;
+  --jade-2: #65785f !important;
+}
+html { font-size: 100%; scroll-padding-top: 90px; }
+html body { background-color: var(--ec-paper) !important; color: var(--ec-ink) !important; font-family: var(--ec-font-body) !important; font-size: 1rem; font-weight: 400; line-height: 1.8; }
+html body :is(p, li, td, th, dd, dt, label, input, select, textarea, button) { font-family: var(--ec-font-body) !important; font-size: 1rem !important; line-height: 1.8 !important; }
+html body :is(h1,h2,h3,h4,h5,h6), html body :is(h1,h2,h3,h4,h5,h6) * { font-family: var(--ec-font-heading) !important; line-height: 1.4 !important; font-weight: 600; letter-spacing: .025em; overflow-wrap: anywhere; }
+html body h1 { font-size: var(--ec-h1) !important; }
+html body h2 { font-size: var(--ec-h2) !important; }
+html body h3 { font-size: var(--ec-h3) !important; }
+html body :is(h4,h5,h6) { font-size: 1.125rem !important; }
+html body :is(button,input,select,textarea) { max-width: 100%; }
+html body :is(nav,header) a { font-family: var(--ec-font-body); font-size: 1rem; }
+html body a { font-family: var(--ec-font-body) !important; font-size: 1rem !important; }
+html body :is(.booking-back,.selected-service,.booking-title .eyebrow) { color: var(--ec-clay) !important; }
+html body :is(.booking-back,.selected-service) { font-size: 1rem !important; }
+html body .eyebrow { color: var(--ec-clay); }
+html body :is(.site-header nav a,.site-header .header-cta,.solid-button,.outline-button,.text-button) { font-family: var(--ec-font-body) !important; font-size: 1rem !important; line-height: 1.5 !important; }
+html body :is(.header-cta,.solid-button) { background: var(--ec-clay) !important; color: #fffdf9 !important; border-color: var(--ec-clay) !important; min-height: 44px; border-radius: 999px; }
+html body .section-header .eyebrow { color: var(--ec-clay) !important; }
+html body :is(span,strong,em,b) { font-family: inherit !important; }
+html body :is(.text-xs,.eyebrow,.section-kicker,.hero-eyebrow,small) { font-size: .875rem !important; line-height: 1.6 !important; }
+html body :is(.text-sm,.desc,.step-desc,.contact-row,.footer-item,.qr-subtitle,.qr-wechat-label) { font-family: var(--ec-font-body) !important; font-size: 1rem !important; line-height: 1.8 !important; }
+html body :is(.pill-button,.button-dark,.button-primary,.product-btn,.footer-btn,.hero-btn-primary,.nav-book-btn,.btn-gold,.online-service-btn) { font-family: var(--ec-font-body) !important; font-size: 1rem !important; line-height: 1.5 !important; min-height: 44px; border-radius: 999px; }
+html body :is(.button-dark,.button-primary,.product-btn,.footer-btn,.hero-btn-primary,.nav-book-btn,.btn-gold,.online-service-btn) { background: var(--ec-clay) !important; color: #fffdf9 !important; border-color: var(--ec-clay) !important; }
+html body :is(.button-dark,.button-primary,.product-btn,.footer-btn,.hero-btn-primary,.nav-book-btn,.btn-gold,.online-service-btn):hover { background: #87513f !important; }
+html body :is(.navbar,.booking-nav-bar,.payment-nav-bar,.site-header,.balance-header,.ec-branded-nav) { min-height: var(--ec-brand-header-height); background: var(--ec-brand-surface) !important; border-bottom: 1px solid var(--ec-line) !important; color: var(--ec-ink) !important; gap: 16px; }
+html body .balance-header nav a { color: var(--ec-ink) !important; }
+html body .balance-header { flex-wrap: wrap; }
+html body .prism-headline, html body .prism-headline * { color: var(--ec-ink) !important; background: none !important; -webkit-text-fill-color: currentColor !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; }
+html body :is(.nav-links,.booking-nav-bar,.payment-nav-bar,.site-header) a { color: var(--ec-ink); }
+html body .nav-links a { font-size: 1rem; }
+html body :is(.hero-copy h1,.ag-hero-copy h1,.intro-body h2,.benefits-heading h2,.science-header h2) { color: var(--ec-ink); }
+html body :is(.hero-copy h1 em,h2 em,.section-kicker,.benefit-index,.eyebrow) { color: var(--ec-clay); }
+html body :is(.intro-body p,.science-header>p,.benefits-heading>p,.booking-copy>p) { color: var(--ec-muted); }
+html[data-ec-page='home'] :is(.menu-tabs,.about) { background: var(--ec-sand) !important; }
+html[data-ec-page='home'] :is(.menu-tabs h2,.about-text h2) { color: var(--ec-ink) !important; }
+html[data-ec-page='home'] :is(.menu-tabs p,.about-text p,.product-body .desc) { color: var(--ec-muted) !important; }
+html[data-ec-page='home'] :is(.hero-title,.hero-title span,.hero-desc) { color: #fffdf9 !important; }
+html[data-ec-page='home'] .hero-eyebrow { color: #e6d4b7; }
+html[data-ec-page='home'] .hero-bg { filter: brightness(.57); }
+html[data-ec-page='home'] .hero-content { padding-top: 100px; padding-bottom: 64px; }
+html[data-ec-page='home'] .tab-btn { color: var(--ec-ink); border: 1px solid var(--ec-gold); font-size: 1rem; }
+html[data-ec-page='home'] .tab-btn:hover { background: var(--ec-ink); color: #fffdf9; }
+html[data-ec-page='home'] .face-care-menu { background: #fffdf9; border: 1px solid var(--ec-line); }
+html[data-ec-page='home'] .face-care-menu a { font-size: 1rem; }
+html[data-ec-page='home'] .product-card { border: 1px solid var(--ec-line); border-radius: 16px; overflow: hidden; }
+html[data-ec-page='home'] .product-body .price { color: var(--ec-clay); }
+html[data-ec-page='home'] .feature-item .title { font: 600 1.25rem/1.5 var(--ec-font-heading); }
+html[data-ec-page='home'] .feature-item .icon { color: var(--ec-clay); }
+html[data-ec-page='home'] .footer { background: var(--ec-ink); color: #fbf8f2; }
+html[data-ec-page='home'] .footer :is(p,.footer-item,.contact-row) { color: #eee3d6; }
+html body .footer-copy { font-size: .875rem !important; }
+html body .booking-hero, html body .payment-hero { background: var(--ec-sand); padding-top: 112px; }
+html body :is(.booking-hero,.payment-hero) :is(h1,p,strong) { color: var(--ec-ink); }
+html body :is(.booking-nav-bar,.payment-nav-bar) a { color: var(--ec-ink); }
+html body :focus-visible { outline: 2px solid var(--ec-clay); outline-offset: 4px; }
+@media(max-width:640px) {
+  html { scroll-padding-top: 80px; }
+  html body :is(.navbar,.booking-nav-bar,.payment-nav-bar) { padding: 9px 16px; gap: 10px; }
+  html body .nav-book-btn { padding: 10px 14px; font-size: .875rem !important; }
+  html[data-ec-page='home'] .products-grid { grid-template-columns: minmax(0,1fr); }
+  html[data-ec-page='home'] .hero-title { font-size: 2.15rem !important; }
+  html[data-ec-page='home'] .hero-desc { font-size: 1rem !important; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto !important; } }
