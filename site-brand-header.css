@@ -1,3 +1,5 @@
+@import url('/site-theme.css?v=20261202');
+
 :root {
   --ec-brand-header-height: 64px;
   --ec-brand-ink: #2e2432;
@@ -69,5 +71,39 @@
 
 @media (forced-colors: active) {
   .ec-global-brand__logo { filter: none !important; outline: 1px solid CanvasText !important; }
+}
+
+/* One wordmark, with sufficient contrast for the original white company mark. */
+:root { --ec-brand-header-height: 76px; --ec-brand-ink: #49392d; --ec-brand-surface: rgba(251,248,242,.97); }
+.ec-global-brand { gap: 12px !important; min-width: 0 !important; line-height: 1.2 !important; }
+.ec-global-brand__logo {
+  box-sizing: content-box !important;
+  width: 24px !important; height: 40px !important; max-width: none !important;
+  padding: 6px 8px !important; border: 1px solid #b9a078 !important;
+  border-radius: 4px !important; background: #49392d !important; filter: none !important;
+}
+.ec-global-brand__wordmark { display: flex !important; flex-direction: column !important; gap: 5px !important; }
+.ec-global-brand__name {
+  font-family: var(--ec-font-heading) !important; font-size: 20px !important;
+  font-weight: 600 !important; letter-spacing: .065em !important;
+  line-height: 1.2 !important; text-shadow: none !important;
+}
+.ec-global-brand__subtitle {
+  font-family: var(--ec-font-body) !important; font-size: 14px !important;
+  font-weight: 400 !important; letter-spacing: .16em !important;
+  line-height: 1.2 !important; white-space: nowrap !important; color: inherit !important;
+}
+.ec-global-footer-brand { margin-bottom: 24px; }
+.ec-showroom-brand { position: fixed; bottom: 18px; left: 18px; z-index: 90; padding: 7px 12px; border: 1px solid var(--ec-line); border-radius: 10px; background: rgba(251,248,242,.94); }
+.ec-showroom-brand .ec-global-brand__logo { height: 30px !important; width: 18px !important; padding: 4px 6px !important; }
+.ec-showroom-brand .ec-global-brand__name { font-size: 16px !important; }
+.ec-showroom-brand .ec-global-brand__subtitle { font-size: 14px !important; }
+footer .ec-global-brand { color: inherit !important; }
+@media(max-width:640px) {
+  :root { --ec-brand-header-height: 68px; }
+  .ec-global-brand { gap: 8px !important; }
+  .ec-global-brand__logo { width: 20px !important; height: 34px !important; padding: 5px 7px !important; }
+  .ec-global-brand__name { font-size: 17px !important; }
+  .ec-global-brand__subtitle { font-size: 14px !important; letter-spacing: .1em !important; }
 }
 
