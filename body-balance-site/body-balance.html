@@ -8,8 +8,22 @@
     <link rel="stylesheet" crossorigin href="/body-balance-site/assets/body-balance-DrLl2Lrm.css">
   <link rel="stylesheet" href="/site-brand-header.css?v=20261202">
 <script src="/site-brand-header.js?v=20261202" defer></script>
+<script src="/body-balance-site/five-off-preview.js" defer></script>
+<style>
+  .five-off-entry { position: fixed; bottom: 1rem; left: 1rem; z-index: 40; padding: .7rem 1rem; border: 1px solid #ac7942; border-radius: 999px; background: linear-gradient(#fff1ca,#e4b77b); color: #52341d; font-weight: 700; }
+  .five-off-dialog { width: min(94vw,590px); max-height: 94dvh; padding: .75rem; border: 1px solid #d8b481; border-radius: 20px; color: #52341d; background: #fff6e8; }
+  .five-off-dialog::backdrop { background: #352317a6; }
+  .five-off-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+  .five-off-dialog iframe { display: block; width: 100%; height: min(76dvh,720px); border: 0; border-radius: 12px; }
+</style>
 </head>
   <body>
     <div id="root"></div>
+    <button class="five-off-entry" type="button" hidden>查看五折護理禮遇預覽</button>
+    <dialog class="five-off-dialog" aria-labelledby="five-off-label">
+      <div class="five-off-bar"><strong id="five-off-label">五折禮遇預覽 · 不可兌換</strong><form method="dialog"><button type="submit">關閉</button></form></div>
+      <iframe title="五折輪盤預覽"></iframe>
+      <a href="https://ec-beauty-wheel-test-lok66802547-4226s-projects.vercel.app/" target="_blank" rel="noopener">另開預覽頁</a>
+    </dialog>
   </body>
 </html>
